@@ -1,6 +1,8 @@
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
+from data import URL, EMAIL, PASSWORD
+
 from locators import (
     LOGIN_REGISTER_BUTTON,
     LOGIN_EMAIL_FIELD,
@@ -9,12 +11,6 @@ from locators import (
     USERNAME,
     LOGOUT_BUTTON,
 )
-
-
-URL = "https://qa-desk.education-services.ru/"
-EMAIL = "mew_mew@yardex.rr"
-PASSWORD = "12345"
-
 
 class TestLogout:
 

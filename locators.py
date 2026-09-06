@@ -38,7 +38,10 @@ LOGIN_ERROR_MESSAGE = (
 # Профиль / выход
 USERNAME = (By.CSS_SELECTOR, "h3.profileText.name")
 LOGOUT_BUTTON = (By.XPATH, "//button[text()='Выйти']")
-MY_ADS_TITLE = (By.XPATH, "//h1[text()='Мои объявления']")
+MY_ADS_TITLE = (
+    By.XPATH,
+    "//h1[normalize-space()='Мои объявления']"
+)
 
 # Создание объявления
 AD_NAME_FIELD = (By.XPATH, "//input[@placeholder='Название']")
@@ -67,8 +70,15 @@ DESCRIPTION_FIELD = (
     "//textarea[@name='description']"
 )
 PRICE_FIELD = (By.NAME, "price")
+
 PROFILE_BUTTON = (
     By.CSS_SELECTOR,
-    "button:has(svg.svgSmall)"
+    "button.circleSmall"
 )
+
 PUBLISH_BUTTON = (By.XPATH, "//button[text()='Опубликовать']")
+
+CREATED_AD = (
+    By.XPATH,
+    "//h2[normalize-space()='{ad_name}']"
+)

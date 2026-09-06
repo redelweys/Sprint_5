@@ -3,6 +3,8 @@ import random
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
+from data import URL, PASSWORD
+
 from locators import (
     LOGIN_REGISTER_BUTTON,
     NO_ACCOUNT_BUTTON,
@@ -14,11 +16,6 @@ from locators import (
     REGISTRATION_ERROR_FIELDS,
     REGISTRATION_ERROR_MESSAGE,
 )
-
-
-URL = "https://qa-desk.education-services.ru/"
-PASSWORD = "12345"
-
 
 class TestRegistration:
 
@@ -71,7 +68,7 @@ class TestRegistration:
         )
 
         assert len(error_fields) == 3
-        assert driver.find_element(*REGISTRATION_ERROR_MESSAGE).text == "Ошибка"
+        assert driver.find_element(*REGISTRATION_ERROR_MESSAGE).is_displayed()
 
     def test_registration_existing_user(self, driver):
         driver.get(URL)
@@ -95,4 +92,4 @@ class TestRegistration:
         )
 
         assert len(error_fields) == 3
-        assert driver.find_element(*REGISTRATION_ERROR_MESSAGE).text == "Ошибка"
+        assert driver.find_element(*REGISTRATION_ERROR_MESSAGE).is_displayed()

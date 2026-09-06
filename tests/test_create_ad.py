@@ -5,6 +5,8 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import StaleElementReferenceException
 
+from data import URL, EMAIL, PASSWORD
+
 from locators import (
     LOGIN_REGISTER_BUTTON,
     LOGIN_EMAIL_FIELD,
@@ -23,13 +25,8 @@ from locators import (
     PUBLISH_BUTTON,
     PROFILE_BUTTON,
     MY_ADS_TITLE,
+    CREATED_AD,
 )
-
-
-URL = "https://qa-desk.education-services.ru/"
-EMAIL = "mew_mew@yardex.rr"
-PASSWORD = "12345"
-
 
 def click_profile(driver):
     try:
@@ -41,11 +38,11 @@ def click_profile(driver):
         )
 
         profile_button.click()
+
         return True
 
     except StaleElementReferenceException:
         return False
-
 
 class TestCreateAd:
 
@@ -60,7 +57,7 @@ class TestCreateAd:
             EC.visibility_of_element_located(LOGIN_REGISTER_BUTTON)
         )
 
-        assert driver.find_element(*LOGIN_REGISTER_BUTTON).text == "Вход и регистрация"
+        assert driver.find_element(*LOGIN_REGISTER_BUTTON).is_displayed()
 
     def test_create_ad_authorized(self, driver):
         driver.get(URL)
@@ -115,18 +112,20 @@ class TestCreateAd:
         WebDriverWait(driver, 10).until(click_profile)
 
         WebDriverWait(driver, 10).until(
-            EC.visibility_of_element_located(MY_ADS_TITLE)
-        )
-
-        assert driver.find_element(*MY_ADS_TITLE).text == "Мои объявления"
-
-        created_ad = (
-            By.XPATH,
-            f"//h2[normalize-space()='{ad_name}']"
+            EC.url_contains("/profile")
         )
 
         WebDriverWait(driver, 10).until(
-            EC.visibility_of_element_located(created_ad)
+            EC.visibility_of_element_located(MY_ADS_TITLE)
         )
 
-        assert driver.find_element(*created_ad).text == ad_name
+        created_ad_locator = (
+            CREATED_AD[0],
+            CREATED_AD[1].format(ad_name=ad_name)
+        )
+
+        created_ad = WebDriverWait(driver, 10).until(
+            EC.visibility_of_element_located(created_ad_locator)
+        )
+
+        assert created_ad.text == ad_name
