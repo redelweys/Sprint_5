@@ -68,7 +68,9 @@ class TestRegistration:
         )
 
         assert len(error_fields) == 3
-        assert driver.find_element(*REGISTRATION_ERROR_MESSAGE).is_displayed()
+        assert WebDriverWait(driver, 10).until(
+            EC.visibility_of_element_located(REGISTRATION_ERROR_MESSAGE)
+        ).is_displayed()
 
     def test_registration_existing_user(self, driver):
         driver.get(URL)

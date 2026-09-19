@@ -3,9 +3,9 @@ import random
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.common.exceptions import StaleElementReferenceException
 
 from data import URL, EMAIL, PASSWORD
+from helpers import click_profile
 
 from locators import (
     LOGIN_REGISTER_BUTTON,
@@ -28,22 +28,6 @@ from locators import (
     CREATED_AD,
 )
 
-def click_profile(driver):
-    try:
-        profile_button = driver.find_element(*PROFILE_BUTTON)
-
-        driver.execute_script(
-            "arguments[0].scrollIntoView({block: 'center'});",
-            profile_button
-        )
-
-        profile_button.click()
-
-        return True
-
-    except StaleElementReferenceException:
-        return False
-
 class TestCreateAd:
 
     def test_create_ad_unauthorized(self, driver):
@@ -53,11 +37,9 @@ class TestCreateAd:
             EC.element_to_be_clickable(CREATE_AD_BUTTON)
         ).click()
 
-        WebDriverWait(driver, 10).until(
+        assert WebDriverWait(driver, 10).until(
             EC.visibility_of_element_located(LOGIN_REGISTER_BUTTON)
-        )
-
-        assert driver.find_element(*LOGIN_REGISTER_BUTTON).is_displayed()
+        ).is_displayed()
 
     def test_create_ad_authorized(self, driver):
         driver.get(URL)
@@ -124,8 +106,6 @@ class TestCreateAd:
             CREATED_AD[1].format(ad_name=ad_name)
         )
 
-        created_ad = WebDriverWait(driver, 10).until(
+        assert WebDriverWait(driver, 10).until(
             EC.visibility_of_element_located(created_ad_locator)
-        )
-
-        assert created_ad.text == ad_name
+        ).is_displayed()
